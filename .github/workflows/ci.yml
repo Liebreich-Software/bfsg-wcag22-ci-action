@@ -30,10 +30,14 @@ jobs:
           fail-on: warning
           sarif-path: /tmp/green.sarif
           report-path: /tmp/green.json
-      - run: |
-          test "${{ steps.audit-green.outputs.status }}" = "pass"
-          test "${{ steps.audit-green.outputs.score }}" = "100"
-          test "${{ steps.audit-green.outputs.total_findings }}" = "0"
+      - env:
+          OUT_STATUS: ${{ steps.audit-green.outputs.status }}
+          OUT_SCORE: ${{ steps.audit-green.outputs.score }}
+          OUT_TOTAL: ${{ steps.audit-green.outputs.total_findings }}
+        run: |
+          test "${OUT_STATUS}" = "pass"
+          test "${OUT_SCORE}" = "100"
+          test "${OUT_TOTAL}" = "0"
           node -e 'const s = JSON.parse(require("fs").readFileSync("/tmp/green.sarif","utf8")); if (s.version !== "2.1.0" || s.runs[0].results.length !== 0) process.exit(1);'
 
   dogfood-red-broken-shop:
@@ -48,10 +52,14 @@ jobs:
           fail-on: error
           sarif-path: /tmp/broken.sarif
           report-path: /tmp/broken.json
-      - run: |
-          test "${{ steps.audit-red.outcome }}" = "failure"
-          test "${{ steps.audit-red.outputs.status }}" = "fail"
-          test "${{ steps.audit-red.outputs.error_count }}" -ge 14
+      - env:
+          OUT_OUTCOME: ${{ steps.audit-red.outcome }}
+          OUT_STATUS: ${{ steps.audit-red.outputs.status }}
+          OUT_ERRORS: ${{ steps.audit-red.outputs.error_count }}
+        run: |
+          test "${OUT_OUTCOME}" = "failure"
+          test "${OUT_STATUS}" = "fail"
+          test "${OUT_ERRORS}" -ge 14
           node -e '
             const s = JSON.parse(require("fs").readFileSync("/tmp/broken.sarif","utf8"));
             if (s.version !== "2.1.0") throw new Error("bad sarif version");
