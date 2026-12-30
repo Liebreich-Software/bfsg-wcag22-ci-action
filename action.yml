@@ -1,0 +1,56 @@
+name: "BFSG & WCAG 2.2 AA Zero-Egress CI Gate"
+description: "Zero-dependency, zero-egress BFSG / EU Accessibility Act (EN 301 549 + WCAG 2.2 AA) static auditor with SARIF 2.1.0 Code Scanning output."
+author: "Liebreich Software"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory or single HTML/JSX/Vue/Twig/Liquid file to audit (relative to workspace)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the CI step on severity: error | warning | none."
+    required: false
+    default: "error"
+  sarif-path:
+    description: "Path to write SARIF 2.1.0 report for GitHub Code Scanning (empty disables)."
+    required: false
+    default: "bfsg-results.sarif"
+  report-path:
+    description: "Path to write JSON audit report with SHA-256 digest (empty disables)."
+    required: false
+    default: "bfsg-report.json"
+  check-statement:
+    description: "Require a Barrierefreiheitserklärung / Accessibility Statement link on full HTML documents (true | false)."
+    required: false
+    default: "true"
+  exclude:
+    description: "Comma-separated directory or glob-like folder names to skip."
+    required: false
+    default: "node_modules,.git,dist,build,.next,vendor,coverage"
+
+outputs:
+  status:
+    description: "Overall gate verdict: pass | fail."
+  files_scanned:
+    description: "Number of template/HTML files audited."
+  error_count:
+    description: "Count of WCAG 2.2 AA / BFSG error-level findings."
+  warning_count:
+    description: "Count of warning-level findings."
+  total_findings:
+    description: "Total findings across all rules."
+  score:
+    description: "Deterministic accessibility hygiene score (0-100)."
+  report_sha256:
+    description: "SHA-256 digest of the canonical audit findings payload."
+  sarif_path:
+    description: "Written SARIF 2.1.0 output path."
+  report_path:
+    description: "Written JSON report output path."
+
+runs:
+  using: "node20"
+  main: "src/action.mjs"

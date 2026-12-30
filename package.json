@@ -1,0 +1,37 @@
+{
+  "name": "bfsg-wcag22-ci-action",
+  "version": "1.0.0",
+  "description": "Zero-egress, zero-dependency BFSG / EU Accessibility Act (EN 301 549 + WCAG 2.2 AA) static CI auditor, CLI & GitHub Action with SARIF 2.1.0 output.",
+  "type": "module",
+  "main": "src/scanner.mjs",
+  "bin": {
+    "bfsg-wcag22-audit": "./src/cli.mjs"
+  },
+  "scripts": {
+    "check": "node --check src/scanner.mjs && node --check src/sarif.mjs && node --check src/cli.mjs && node --check src/action.mjs",
+    "test": "node --test --test-reporter=spec tests/*.test.mjs"
+  },
+  "keywords": [
+    "bfsg",
+    "wcag",
+    "wcag-2-2",
+    "en-301-549",
+    "eu-accessibility-act",
+    "a11y",
+    "sarif",
+    "github-action",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software <support@liebreichsoftware.com>",
+  "license": "MIT",
+  "homepage": "https://liebreichsoftware.com/tools/bfsg-accessibility-check/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/bfsg-wcag22-ci-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

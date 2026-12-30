@@ -1,0 +1,63 @@
+name: CI — Tests & BFSG WCAG 2.2 AA Dogfood Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm run check
+      - run: npm test
+
+  dogfood-green-accessible-shop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: audit-green
+        uses: ./
+        with:
+          path: fixtures/accessible-shop.html
+          fail-on: warning
+          sarif-path: /tmp/green.sarif
+          report-path: /tmp/green.json
+      - run: |
+          test "${{ steps.audit-green.outputs.status }}" = "pass"
+          test "${{ steps.audit-green.outputs.score }}" = "100"
+          test "${{ steps.audit-green.outputs.total_findings }}" = "0"
+          node -e 'const s = JSON.parse(require("fs").readFileSync("/tmp/green.sarif","utf8")); if (s.version !== "2.1.0" || s.runs[0].results.length !== 0) process.exit(1);'
+
+  dogfood-red-broken-shop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: audit-red
+        continue-on-error: true
+        uses: ./
+        with:
+          path: fixtures/broken-shop.html
+          fail-on: error
+          sarif-path: /tmp/broken.sarif
+          report-path: /tmp/broken.json
+      - run: |
+          test "${{ steps.audit-red.outcome }}" = "failure"
+          test "${{ steps.audit-red.outputs.status }}" = "fail"
+          test "${{ steps.audit-red.outputs.error_count }}" -ge 14
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync("/tmp/broken.sarif","utf8"));
+            if (s.version !== "2.1.0") throw new Error("bad sarif version");
+            const ids = new Set(s.runs[0].results.map(r => r.ruleId));
+            for (const req of ["bfsg-doc-lang","bfsg-doc-title","bfsg-viewport-zoom-block","bfsg-img-alt","bfsg-form-label","bfsg-outline-none","bfsg-target-size-inline","bfsg-autocomplete-auth","bfsg-statement-link"]) {
+              if (!ids.has(req)) throw new Error("Missing expected RED rule: " + req);
+            }
+            console.log("RED_DOGFOOD_VERIFIED: rules=" + ids.size + " total=" + s.runs[0].results.length);
+          '

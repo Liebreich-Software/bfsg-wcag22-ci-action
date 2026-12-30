@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <style>
+    a:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/cart"></a>
+      <a href="/offers">hier klicken</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>Demo Shop</h1>
+    <h3>Skipped Heading Level</h3>
+    <img src="/product.jpg">
+    <svg role="img" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+    <iframe src="https://example.com/map"></iframe>
+    <video src="/promo.mp4" autoplay></video>
+
+    <div id="dup-id" onclick="openCart()">In den Warenkorb</div>
+    <span id="dup-id" role="not-a-valid-role">Badge</span>
+
+    <form>
+      <input type="email" name="email">
+      <input type="password" name="pw" onpaste="return false">
+      <button tabindex="3" style="width:16px;height:16px"></button>
+      <a href="/checkout" aria-hidden="true">Hidden Checkout</a>
+    </form>
+
+    <table>
+      <tr><td>SKU-100</td><td>49,00 EUR</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <a href="/impressum">Impressum</a>
+  </footer>
+</body>
+</html>
