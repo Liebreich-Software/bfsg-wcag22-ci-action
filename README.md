@@ -1,5 +1,7 @@
 # BFSG & WCAG 2.2 AA Zero-Egress CI Gate (`@v1`)
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Install%20Action-238636.svg)](https://github.com/marketplace/actions/bfsg-wcag-2-2-aa-zero-egress-ci-gate)
+
 **Zero dependencies. Zero network egress. Catch German `BFSG` (*Barrierefreiheitsstärkungsgesetz*) & EU Accessibility Act (`2019/882`, `EN 301 549`, `WCAG 2.2 AA`) violations across HTML, JSX/TSX, Vue, Svelte, Twig, Blade & Shopify Liquid templates in `< 1s` — with native GitHub Code Scanning `SARIF 2.1.0` output.**
 
 - **Live Browser BFSG / WCAG 2.2 AA Checker:** https://liebreichsoftware.com/tools/bfsg-accessibility-check/
